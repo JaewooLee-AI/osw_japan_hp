@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #0f1114;
+    --bg-obsidian-soft: #171a20;
+    --bg-alabaster: #f5f2ec;
+    --bg-surface: #ffffff;
+    --bg-stone: #ebe6dc;
+    --ink-sumi: #141413;
+    --ink-muted: #5c5750;
+    --border-hairline: #e3ddd2;
+    --accent-vermilion: #c23b4e;
+    --accent-vermilion-hover: #a32e3f;
+    --accent-gold: #b89b6a;
+  }
+
+  html {
+    background-color: var(--bg-alabaster);
+    color: var(--ink-sumi);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-alabaster);
+    color: var(--ink-sumi);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+.font-serif-kr {
+  font-family: "Noto Serif KR", Georgia, serif;
+}
+
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-kenburns {
+    animation: kenburns 18s ease-out infinite alternate;
+  }
+}
+
+/* Modern Web Guidance: native <dialog> scroll containment (no body overflow:hidden) */
+dialog.js-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--ink-sumi);
+  max-width: min(92vw, 720px);
+  max-height: 88dvh;
+  box-shadow: 0 28px 72px rgba(15, 17, 20, 0.3);
+}
+
+dialog.js-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.js-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.js-modal::backdrop {
+  background: rgba(15, 17, 20, 0.62);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Mobile drawer dialog */
+dialog.js-drawer {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+dialog.js-drawer[open] {
+  display: flex;
+  justify-content: flex-end;
+}
+
+dialog.js-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.js-drawer::backdrop {
+  background: rgba(15, 17, 20, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Modern Web Guidance: post-interaction form validation */
+.field-control {
+  width: 100%;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  background: #ffffff;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--ink-sumi);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-control:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(184, 155, 106, 0.18);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #c23b4e;
+  background-color: #fef2f2;
+}
+
+.field-error {
+  display: none;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: block;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
