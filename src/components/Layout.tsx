@@ -9,6 +9,7 @@ import {
   Phone,
   Search,
   Sparkles,
+  Tag,
 } from "lucide-react";
 import { COMPANY_INFO } from "../data/company";
 import { DAY_TOUR_REGIONS, GOLF_REGIONS, PACKAGE_REGIONS, type Product } from "../data/catalog";
@@ -449,6 +450,18 @@ export function Layout({ children }: LayoutProps) {
       >
         {!location.pathname.startsWith("/products/") ? (
           <>
+            <a
+              href={COMPANY_INFO.donkiCouponUrl}
+              target="_blank"
+              rel="noreferrer"
+              title="돈키호테 면세 10% + 최대 7% 할인쿠폰"
+              aria-label="돈키호테 10+7% 할인쿠폰"
+              className="flex items-center gap-1.5 rounded-full border border-[#B89B6A] bg-[#0F1114]/95 px-3 py-2 text-[11px] font-semibold text-[#F5F2EC] shadow-lg backdrop-blur-sm transition hover:border-[#C23B4E] hover:bg-[#C23B4E]"
+            >
+              <Tag className="h-3.5 w-3.5 text-[#B89B6A]" />
+              <span>돈키 10+7%</span>
+            </a>
+
             <button
               type="button"
               onClick={() => setRecentOpen(true)}
@@ -487,8 +500,17 @@ export function Layout({ children }: LayoutProps) {
       </aside>
 
       {/* Stitch Screen 3: Mobile Sticky Frosted Concierge Bottom Dock */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-[#0F1114]/92 px-4 py-2.5 backdrop-blur-xl lg:hidden">
-        <div className="mx-auto flex max-w-md items-center gap-2.5">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-[#0F1114]/92 px-3 py-2.5 backdrop-blur-xl lg:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2">
+          <a
+            href={COMPANY_INFO.donkiCouponUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-1 rounded-xs border border-[#B89B6A]/65 bg-[#171A20] px-3 py-2.5 text-[11px] font-semibold text-[#F5F2EC]"
+          >
+            <Tag className="h-3.5 w-3.5 text-[#B89B6A]" />
+            돈키쿠폰
+          </a>
           <a
             href={COMPANY_INFO.kakaoUrl}
             target="_blank"
@@ -501,10 +523,10 @@ export function Layout({ children }: LayoutProps) {
           <button
             type="button"
             onClick={() => setQuoteOpen(true)}
-            className="flex flex-[1.3] items-center justify-center gap-1.5 rounded-xs bg-[#C23B4E] py-2.5 text-xs font-semibold text-white"
+            className="flex flex-[1.2] items-center justify-center gap-1 rounded-xs bg-[#C23B4E] py-2.5 text-xs font-semibold text-white"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            30초 맞춤견적
+            맞춤견적
           </button>
         </div>
       </div>

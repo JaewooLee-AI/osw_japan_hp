@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Award, ChevronLeft, ChevronRight, Compass, Quote, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Award, ChevronLeft, ChevronRight, Compass, ExternalLink, Quote, ShieldCheck, Sparkles, Tag } from "lucide-react";
 import { HERO_BANNERS, PRODUCTS, type Product, type ProductCategory } from "../data/catalog";
 import { NOTICES, REVIEWS, type NoticeItem, type ReviewItem } from "../data/community";
+import { COMPANY_INFO } from "../data/company";
 import { getNotices, getProducts, getReviews } from "../services/dataService";
 import { ProductCard } from "../components/ProductCard";
 import { JapanRegionExplorer } from "../components/JapanRegionExplorer";
@@ -448,6 +449,47 @@ export function HomePage() {
                 <p className="mt-1.5 text-xs leading-relaxed text-[#5C5750]">{s.desc}</p>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CH 2.5: Official Partner Benefit Strip — Don Quijote 10% + 7% Mobile Coupon */}
+      <section className="border-b border-[#E3DDD2] bg-[#F5F2EC] py-10">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xs border border-[#B89B6A]/45 bg-[#0F1114] p-6 text-[#F5F2EC] sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="shrink-0 overflow-hidden rounded-xs border border-white/15 bg-white p-1.5">
+                <img
+                  src="/images/01_html_img/010_quick_coupon.jpg"
+                  alt="일본스토리 X 돈키호테 할인쿠폰"
+                  className="h-14 w-auto object-contain"
+                />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <Tag className="h-3.5 w-3.5 text-[#B89B6A]" />
+                  <span className="text-[10px] font-semibold tracking-[0.22em] text-[#B89B6A] uppercase">
+                    OFFICIAL PARTNER · DON QUIJOTE COUPON
+                  </span>
+                </div>
+                <h3 className="mt-1.5 font-serif-kr text-lg font-semibold text-white sm:text-xl">
+                  일본스토리 고객 전용 · 돈키호테 면세 10% + 최대 7% 추가 할인쿠폰
+                </h3>
+                <p className="mt-1 text-xs text-white/70">
+                  1만엔 이상 구매 시 5% · 3만엔 이상 구매 시 7% 추가 할인 (일본 전역 매장 계산대에서 모바일 화면 제시)
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={COMPANY_INFO.donkiCouponUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xs bg-[#C23B4E] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#A32E3F]"
+            >
+              모바일 쿠폰 즉시 받기
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </section>

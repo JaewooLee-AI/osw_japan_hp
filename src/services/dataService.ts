@@ -219,7 +219,21 @@ export async function getNotices(): Promise<NoticeItem[]> {
         .order("is_pinned", { ascending: false })
         .order("published_at", { ascending: false });
       if (!error && data && data.length > 0) {
-        return data as NoticeItem[];
+        return (data as NoticeItem[]).map((row) => {
+          const t = row.title || "";
+          const match = NOTICES.find(
+            (loc) =>
+              loc.title === t ||
+              (t.includes("돈키호테") && loc.title.includes("돈키호테")) ||
+              (t.includes("현수막") && loc.title.includes("현수막")) ||
+              (t.includes("소도시") && loc.title.includes("소도시"))
+          );
+          return {
+            ...row,
+            image_url: row.image_url || match?.image_url,
+            external_link: row.external_link || match?.external_link,
+          };
+        });
       }
     } catch {
       // Fallback
