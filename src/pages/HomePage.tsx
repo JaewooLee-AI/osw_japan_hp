@@ -224,7 +224,7 @@ export function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-5 font-serif-kr text-3xl font-light leading-[1.3] tracking-tight text-white sm:text-5xl xl:text-[52px]">
+              <h1 className="mt-5 font-serif-kr text-3xl font-semibold leading-[1.24] tracking-tight text-white sm:text-5xl xl:text-[52px]">
                 여행사가 정한 일정이 아닌,
                 <br />
                 <span className="text-[#F5F2EC]">우리 가족의 이름으로 쓰는 일본</span>

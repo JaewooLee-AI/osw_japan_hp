@@ -33,7 +33,8 @@
 }
 
 .font-serif-kr {
-  font-family: "Noto Serif KR", Georgia, serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  letter-spacing: -0.028em;
 }
 
 .writing-vertical-rl {
